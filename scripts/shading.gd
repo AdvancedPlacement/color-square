@@ -53,7 +53,7 @@ func _draw() -> void:
 			var a: Vector2 = center + corners[i]
 			var b: Vector2 = center + corners[(i + 1) % 4]
 			edges[Vector2i((a + b).round())] = [a, b]
-#test
+#test hmmm
 	var points := PackedVector2Array()
 	for edge in edges.values():
 		points.append(edge[0])
