@@ -1,0 +1,39 @@
+[gd_scene format=4 uid="uid://daexk2xybal8m"]
+
+[ext_resource type="Texture2D" uid="uid://gt3o0dbkhlbe" path="res://tiles_strip_128x32.png" id="1_b6hrd"]
+[ext_resource type="Script" uid="uid://2iix1r5wnlh5" path="res://glow-white.gd" id="2_58hmm"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_58hmm"]
+texture = ExtResource("1_b6hrd")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -11)
+1:0/0 = 0
+1:0/0/texture_origin = Vector2i(0, -11)
+2:0/0 = 0
+2:0/0/texture_origin = Vector2i(0, -11)
+3:0/0 = 0
+3:0/0/texture_origin = Vector2i(0, -11)
+
+[sub_resource type="TileSet" id="TileSet_ywbkj"]
+tile_shape = 1
+tile_size = Vector2i(32, 22)
+sources/0 = SubResource("TileSetAtlasSource_58hmm")
+
+[node name="Node2D" type="Node2D" unique_id=448798391]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=64012656]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="TileMapLayer" unique_id=654167293]
+y_sort_enabled = true
+texture_filter = 1
+position = Vector2(-1, 0)
+tile_map_data = PackedByteArray("AAABAAQAAAACAAAAAAABAAMAAAABAAAAAAACAAIAAAABAAAAAAACAAMAAAABAAAAAAADAAIAAAAAAAAAAAABAAUAAAADAAAAAAACAAQAAAADAAAAAAACAAUAAAADAAAAAAADAAQAAAACAAAAAAADAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAADAAcAAAACAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAgAAAACAAAAAAAAAAcAAAADAAAAAAABAAYAAAADAAAAAAACAAYAAAADAAAAAAABAAcAAAAAAAAAAAAAAAYAAAACAAAAAAAAAAUAAAACAAAAAAAAAAQAAAABAAAAAAAAAAgAAAACAAAAAAD//wcAAAACAAAAAAD//wgAAAACAAAAAAADAAoAAAABAAAAAAACAAkAAAACAAAAAAADAAgAAAACAAAAAAAEAAYAAAABAAAAAAAEAAgAAAACAAAAAAADAAkAAAACAAAAAAACAAoAAAAAAAAAAAABAAsAAAABAAAAAAABAAoAAAAAAAAAAAAAAAsAAAABAAAAAAAAAAoAAAABAAAAAAAAAAkAAAABAAAAAAABAAIAAAABAAAAAAAAAAMAAAABAAAAAAD//wUAAAABAAAAAAD//wkAAAABAAAAAAD//woAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_ywbkj")
+
+[node name="Node2D" type="Node2D" parent="TileMapLayer/TileMapLayer" unique_id=103395727]
+z_index = 1
+position = Vector2(0, 11)
+script = ExtResource("2_58hmm")
+pulse_speed = 2.454
+pulse_depth = 0.652
