@@ -1,7 +1,19 @@
 [gd_scene format=4 uid="uid://daexk2xybal8m"]
 
 [ext_resource type="Texture2D" uid="uid://gt3o0dbkhlbe" path="res://tiles_strip_128x32.png" id="1_b6hrd"]
+[ext_resource type="Shader" uid="uid://brt0xv5r6eogu" path="res://tile-sparkle.gdshader" id="1_uwvwb"]
 [ext_resource type="Script" uid="uid://2iix1r5wnlh5" path="res://glow-white.gd" id="2_58hmm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b6hrd"]
+shader = ExtResource("1_uwvwb")
+shader_parameter/sparkle_intensity = 1.0
+shader_parameter/sparkle_density = 0.35
+shader_parameter/sparkle_speed = 2.5
+shader_parameter/shine_intensity = 0.35
+shader_parameter/shine_speed = 0.35
+shader_parameter/shine_spacing = 160.0
+shader_parameter/gloss_intensity = 0.25
+shader_parameter/atlas_tile_size = Vector2(32, 32)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_58hmm"]
 texture = ExtResource("1_b6hrd")
@@ -27,6 +39,7 @@ sources/0 = SubResource("TileSetAtlasSource_58hmm")
 [node name="TileMapLayer" type="TileMapLayer" parent="TileMapLayer" unique_id=654167293]
 y_sort_enabled = true
 texture_filter = 1
+material = SubResource("ShaderMaterial_b6hrd")
 position = Vector2(-1, 0)
 tile_map_data = PackedByteArray("AAABAAQAAAACAAAAAAABAAMAAAABAAAAAAACAAIAAAABAAAAAAACAAMAAAABAAAAAAADAAIAAAAAAAAAAAABAAUAAAADAAAAAAACAAQAAAADAAAAAAACAAUAAAADAAAAAAADAAQAAAACAAAAAAADAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAADAAcAAAACAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAgAAAACAAAAAAAAAAcAAAADAAAAAAABAAYAAAADAAAAAAACAAYAAAADAAAAAAABAAcAAAAAAAAAAAAAAAYAAAACAAAAAAAAAAUAAAACAAAAAAAAAAQAAAABAAAAAAAAAAgAAAACAAAAAAD//wcAAAACAAAAAAD//wgAAAACAAAAAAADAAoAAAABAAAAAAACAAkAAAACAAAAAAADAAgAAAACAAAAAAAEAAYAAAABAAAAAAAEAAgAAAACAAAAAAADAAkAAAACAAAAAAACAAoAAAAAAAAAAAABAAsAAAABAAAAAAABAAoAAAAAAAAAAAAAAAsAAAABAAAAAAAAAAoAAAABAAAAAAAAAAkAAAABAAAAAAABAAIAAAABAAAAAAAAAAMAAAABAAAAAAD//wUAAAABAAAAAAD//wkAAAABAAAAAAD//woAAAABAAAAAAA=")
 tile_set = SubResource("TileSet_ywbkj")
