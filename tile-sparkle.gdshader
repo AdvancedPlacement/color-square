@@ -27,9 +27,9 @@ void vertex() {
 }
 
 void fragment() {
-	vec2 pixel = floor(world_pos);  // snap effects to the pixel art grid
+	vec2 pixel = floor(world_pos);
 
-	// Gloss: small highlight on the upper left of each tile
+	// Gloss: highlight in upper left
 	vec2 local = mod(floor(UV / TEXTURE_PIXEL_SIZE), atlas_tile_size);
 	vec2 offset = (local - vec2(12.0, 12.0)) / vec2(7.0, 4.0);
 	float gloss = (1.0 - smoothstep(0.3, 1.0, length(offset))) * gloss_intensity;
@@ -38,7 +38,7 @@ void fragment() {
 	float phase = fract((pixel.x + pixel.y * 1.5) / shine_spacing - TIME * shine_speed);
 	float shine = (1.0 - smoothstep(0.0, 0.12, abs(phase - 0.5))) * shine_intensity;
 
-	// Sparkles: at most one star in each 9x9 pixel block
+	// Sparkles: stars
 	vec2 block = floor(pixel / 9.0);
 	vec2 center = 2.0 + floor(vec2(hash(block + 1.7), hash(block + 8.3)) * 5.0);
 	vec2 d = abs(pixel - block * 9.0 - center);
@@ -47,10 +47,9 @@ void fragment() {
 	if (max(d.x, d.y) < 0.5) {
 		star = 1.0;
 	} else if (min(d.x, d.y) < 0.5 && max(d.x, d.y) < 2.5) {
-		star = 0.5 * twinkle;  // arms grow in at peak brightness
+		star = 0.5 * twinkle;  
 	}
 	star *= twinkle * step(hash(block), sparkle_density) * sparkle_intensity;
 
-	// Only RGB changes, so transparent pixels stay transparent
 	COLOR.rgb += vec3(gloss + shine + star);
 }

@@ -3,16 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://gt3o0dbkhlbe" path="res://tiles_strip_128x32.png" id="1_b6hrd"]
 [ext_resource type="Shader" uid="uid://brt0xv5r6eogu" path="res://tile-sparkle.gdshader" id="1_uwvwb"]
 [ext_resource type="Script" uid="uid://2iix1r5wnlh5" path="res://glow-white.gd" id="2_58hmm"]
+[ext_resource type="Script" uid="uid://wkohuqogyxef" path="res://path_controller.gd" id="4_58hmm"]
+[ext_resource type="Texture2D" uid="uid://dr0g8ba0goctq" path="res://images/firstChar-export.png" id="5_njg3x"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_b6hrd"]
 shader = ExtResource("1_uwvwb")
-shader_parameter/sparkle_intensity = 1.0
-shader_parameter/sparkle_density = 0.35
-shader_parameter/sparkle_speed = 2.5
-shader_parameter/shine_intensity = 0.35
+shader_parameter/sparkle_intensity = 0.3650000173375
+shader_parameter/sparkle_density = 0.0950000045125
+shader_parameter/sparkle_speed = 1.6490000783275
+shader_parameter/shine_intensity = 0.21200001007
 shader_parameter/shine_speed = 0.35
 shader_parameter/shine_spacing = 160.0
-shader_parameter/gloss_intensity = 0.25
+shader_parameter/gloss_intensity = 0.1330000063175
 shader_parameter/atlas_tile_size = Vector2(32, 32)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_58hmm"]
@@ -32,6 +34,9 @@ tile_shape = 1
 tile_size = Vector2i(32, 22)
 sources/0 = SubResource("TileSetAtlasSource_58hmm")
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_uwvwb"]
+blend_mode = 1
+
 [node name="Node2D" type="Node2D" unique_id=448798391]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=64012656]
@@ -45,8 +50,23 @@ tile_map_data = PackedByteArray("AAABAAQAAAACAAAAAAABAAMAAAABAAAAAAACAAIAAAABAAA
 tile_set = SubResource("TileSet_ywbkj")
 
 [node name="Node2D" type="Node2D" parent="TileMapLayer/TileMapLayer" unique_id=103395727]
+self_modulate = Color(1, 1, 1, 0.9842592)
 z_index = 1
+material = SubResource("CanvasItemMaterial_uwvwb")
 position = Vector2(0, 11)
 script = ExtResource("2_58hmm")
 pulse_speed = 2.454
 pulse_depth = 0.652
+
+[node name="PathController" type="TileMapLayer" parent="TileMapLayer/TileMapLayer" unique_id=1226975100]
+script = ExtResource("4_58hmm")
+
+[node name="Sprite2D" type="Sprite2D" parent="TileMapLayer/TileMapLayer/PathController" unique_id=976385505]
+z_index = 2
+position = Vector2(64, 98)
+texture = ExtResource("5_njg3x")
+offset = Vector2(0, -13)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=740629944]
+offset = Vector2(30, 60)
+zoom = Vector2(1.79, 1.79)
