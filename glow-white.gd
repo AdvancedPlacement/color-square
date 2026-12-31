@@ -46,7 +46,7 @@ func _draw() -> void:
 	var corners := [Vector2(0, -half.y), Vector2(half.x, 0),
 			Vector2(0, half.y), Vector2(-half.x, 0)]
 
-	# Collect each edge once, so shared edges aren't twice as bright
+	#Collect each edge once, so shared edges aren't twice as bright
 	var edges := {}
 	for cell in layer.get_used_cells():
 		var center := layer.map_to_local(cell)
@@ -62,7 +62,7 @@ func _draw() -> void:
 	if points.is_empty():
 		return
 
-	# Wide and faint, then narrow and bright
+	#Wide and faint, then narrow and bright
 	draw_multiline(points, Color(glow_color, 0.10), glow_width)
 	draw_multiline(points, Color(glow_color, 0.20), glow_width * 0.5)
 	draw_multiline(points, Color(glow_color, 0.80), 1.0)

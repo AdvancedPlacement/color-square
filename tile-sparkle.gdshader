@@ -5,6 +5,9 @@ uniform float sparkle_intensity : hint_range(0.0, 2.0) = 1.0;
 uniform float sparkle_density : hint_range(0.0, 1.0) = 0.35;
 uniform float sparkle_speed : hint_range(0.0, 10.0) = 2.5;
 
+uniform float tile_saturation : hint_range(0.0, 1.0) = 0.8;
+uniform float tile_brightness : hint_range(0.0, 1.5) = 0.75;
+
 group_uniforms shine;
 uniform float shine_intensity : hint_range(0.0, 1.0) = 0.35;
 uniform float shine_speed : hint_range(0.0, 2.0) = 0.35;
@@ -27,6 +30,9 @@ void vertex() {
 }
 
 void fragment() {
+	
+	float grey = dot(COLOR.rgb, vec3(0.299, 0.587, 0.114));
+	COLOR.rgb = mix(vec3(grey), COLOR.rgb, tile_saturation) * tile_brightness;
 	vec2 pixel = floor(world_pos);
 
 	// Gloss: highlight in upper left

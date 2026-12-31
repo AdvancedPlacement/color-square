@@ -14,9 +14,6 @@ var moving := false
 func _ready() -> void:
 	layer = get_parent() as TileMapLayer
 	z_index = 2 #might want to make this 3 if it's weird not seeing through characters, which are at z = 2
-	var mat := CanvasItemMaterial.new()
-	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	material = mat
 
 	#snap to closest tile
 	for child in get_children():
@@ -54,6 +51,24 @@ func _on_died(character: Character) -> void:
 	character.queue_free()
 	queue_redraw()
 
+func color_of(cell: Vector2i) -> Vector2i:
+	return layer.get_cell_atlas_coords(cell)
+
+func neighbors(cell: Vector2i) -> Array[Vector2i]:
+	var size := Vector2(layer.tile_set.tile_size)
+	var half := size / 2.0
+	var result: Array[Vector2i] = []
+	for offset in [Vector2(half.x, half.y), Vector2(-half.x, half.y), Vector2(half.x, -half.y), Vector2(-half.x, -half.y),
+			Vector2(size.x, 0), Vector2(-size.x, 0), Vector2(0, size.y), Vector2(0, -size.y)]:
+		result.append(layer.local_to_map(layer.map_to_local(cell) + offset))
+	return result
+
+func diamond(cell: Vector2i) -> PackedVector2Array:
+	var c := center(cell)
+	var half := Vector2(layer.tile_set.tile_size) / 2.0
+	return PackedVector2Array([c + Vector2(0, -half.y), c + Vector2(half.x, 0),
+			c + Vector2(0, half.y), c + Vector2(-half.x, 0)])
+
 func walkable(cell: Vector2i) -> bool:
 	if layer.get_cell_source_id(cell) == -1:
 		return false
@@ -62,16 +77,19 @@ func walkable(cell: Vector2i) -> bool:
 			return false
 	return true
 
-func search(start: Vector2i, steps: int) -> Dictionary:
+func search(start: Vector2i) -> Dictionary:
 	var came_from := {start: start}
 	var frontier: Array[Vector2i] = [start]
-	for i in steps:
+	while not frontier.is_empty():
 		var next: Array[Vector2i] = []
 		for cell in frontier:
-			for n in layer.get_surrounding_cells(cell):  #he 4 diagonal neighbors
-				if not came_from.has(n) and not path.has(n) and walkable(n):
-					came_from[n] = cell
-					next.append(n)
+			for n in neighbors(cell):  #he 4 diagonal neighbors
+				if came_from.has(n) or path.has(n) or not walkable(n):
+					continue
+				if cell != path[0] and color_of(n) != color_of(cell):
+					continue
+				came_from[n] = cell
+				next.append(n)
 		frontier = next
 	return came_from
 
@@ -93,13 +111,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		if selected and not dragging:
 			selected.use_ability(mouse_cell())
 	elif event is InputEventMouseMotion and dragging:
-		extend_path(mouse_cell())
+		var cell := mouse_cell()
+		var off := (get_local_mouse_position() - center(cell)).abs() / (Vector2(layer.tile_set.tile_size) / 2.0)
+		if off.x + off.y < 0.7:
+			extend_path(cell)
 
 func extend_path(target: Vector2i) -> void:
 	if path.has(target):
 		path.resize(path.find(target) + 1)  #dragging back undoes steps
 	else:
-		var came_from := search(path.back(), selected.max_steps - (path.size() - 1))
+		var came_from := search(path.back())
 		if came_from.has(target):
 			var piece: Array[Vector2i] = []
 			var cell := target
@@ -108,6 +129,12 @@ func extend_path(target: Vector2i) -> void:
 				cell = came_from[cell]
 			path.append_array(piece)
 	queue_redraw()
+
+func refresh_tiles(walked: Array[Vector2i]) -> void:
+	for cell in walked:
+		var colors := [0, 1, 2, 3]
+		colors.erase(color_of(cell).x)
+		layer.set_cell(cell, layer.get_cell_source_id(cell), Vector2i(colors.pick_random(), 0))
 
 func walk() -> void:
 	moving = true
@@ -122,6 +149,7 @@ func walk() -> void:
 		path.pop_front()
 	if not walked.is_empty():
 		selected._after_move(walked)
+	refresh_tiles(walked)
 	path.clear()
 	moving = false
 	queue_redraw()
@@ -146,16 +174,12 @@ func _draw() -> void:
 		return
 
 	if dragging:
-		var half := Vector2(layer.tile_set.tile_size) / 2.0
-		var next_steps := layer.get_surrounding_cells(path.back())
-		var reach := search(path.back(), selected.max_steps - (path.size() - 1))
-		for cell in reach:
-			if cell == path.back():
+		var reach := search(path.back())
+		for cell in layer.get_used_cells():
+			if cell == path[0]:
 				continue
-			var c := center(cell)
-			var diamond := PackedVector2Array([c + Vector2(0, -half.y), c + Vector2(half.x, 0),
-					c + Vector2(0, half.y), c + Vector2(-half.x, 0)])
-			draw_colored_polygon(diamond, Color(1, 1, 1, 0.3 if cell in next_steps else 0.12))
+			var lit := reach.has(cell) or path.has(cell)
+			draw_colored_polygon(diamond(cell), Color(1, 1, 1, 0.25) if lit else Color(0.02, 0.0, 0.08, 0.65))
 
 	#trail
 	var points := PackedVector2Array([selected.position if moving else center(path[0])])

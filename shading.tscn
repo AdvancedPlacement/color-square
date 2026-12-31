@@ -4,15 +4,19 @@
 [ext_resource type="Shader" uid="uid://brt0xv5r6eogu" path="res://tile-sparkle.gdshader" id="1_uwvwb"]
 [ext_resource type="Script" uid="uid://2iix1r5wnlh5" path="res://glow-white.gd" id="2_58hmm"]
 [ext_resource type="Script" uid="uid://wkohuqogyxef" path="res://path_controller.gd" id="4_58hmm"]
-[ext_resource type="Texture2D" uid="uid://dr0g8ba0goctq" path="res://images/firstChar-export.png" id="5_njg3x"]
+[ext_resource type="Texture2D" uid="uid://caljv2pomxycl" path="res://images/firstCharBELOWLIGHT-export.png" id="5_vfrk0"]
 [ext_resource type="Script" uid="uid://cxa8sth8p482t" path="res://scripts/characters/sentinel.gd" id="6_q5av8"]
+[ext_resource type="Texture2D" uid="uid://yw46hbir0j3g" path="res://images/firstCharBELOWLIGHT.png" id="7_13aca"]
 [ext_resource type="Shader" uid="uid://b1w48am1ttsdo" path="res://scripts/background.gdshader" id="7_y5pe1"]
+[ext_resource type="Texture2D" uid="uid://cx5bbrixn6kml" path="res://images/profileFrame.png" id="8_13aca"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_b6hrd"]
 shader = ExtResource("1_uwvwb")
 shader_parameter/sparkle_intensity = 0.3650000173375
 shader_parameter/sparkle_density = 0.0950000045125
 shader_parameter/sparkle_speed = 1.6490000783275
+shader_parameter/tile_saturation = 0.8850000420375
+shader_parameter/tile_brightness = 0.830000039425
 shader_parameter/shine_intensity = 0.21200001007
 shader_parameter/shine_speed = 0.35
 shader_parameter/shine_spacing = 160.0
@@ -61,7 +65,7 @@ tile_map_data = PackedByteArray("AAABAAQAAAACAAAAAAABAAMAAAABAAAAAAACAAIAAAABAAA
 tile_set = SubResource("TileSet_ywbkj")
 
 [node name="Node2D" type="Node2D" parent="TileMapLayer/TileMapLayer" unique_id=103395727]
-self_modulate = Color(1, 1, 1, 0.9982921)
+self_modulate = Color(1, 1, 1, 0.9639835)
 z_index = 1
 material = SubResource("CanvasItemMaterial_njg3x")
 position = Vector2(0, 11)
@@ -75,14 +79,14 @@ script = ExtResource("4_58hmm")
 [node name="Sentinel" type="Sprite2D" parent="TileMapLayer/TileMapLayer/PathController" unique_id=976385505]
 z_index = 2
 position = Vector2(64, 98)
-texture = ExtResource("5_njg3x")
+texture = ExtResource("5_vfrk0")
 offset = Vector2(0, -13)
 script = ExtResource("6_q5av8")
 
 [node name="Sentinel2" type="Sprite2D" parent="TileMapLayer/TileMapLayer/PathController" unique_id=1714583429]
 z_index = 2
 position = Vector2(16, 107)
-texture = ExtResource("5_njg3x")
+texture = ExtResource("7_13aca")
 offset = Vector2(0, -13)
 script = ExtResource("6_q5av8")
 
@@ -90,16 +94,37 @@ script = ExtResource("6_q5av8")
 offset = Vector2(80, 71.435)
 zoom = Vector2(2.375, 2.375)
 
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D" unique_id=1571360845]
+position = Vector2(-160.25006, -17.5)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("8_13aca")
+centered = false
+offset = Vector2(230, -20)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Camera2D" unique_id=2141944285]
+position = Vector2(-160.25006, -17.5)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("8_13aca")
+centered = false
+offset = Vector2(230, 30)
+
+[node name="Sprite2D3" type="Sprite2D" parent="Camera2D" unique_id=160870062]
+position = Vector2(-160.25006, -17.5)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("8_13aca")
+centered = false
+offset = Vector2(230, 80)
+
 [node name="BG" type="ColorRect" parent="." unique_id=2088534329]
 z_index = -1
 material = SubResource("ShaderMaterial_q5av8")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -576.0
-offset_top = -320.0
-offset_right = 576.0
-offset_bottom = 320.0
+offset_left = -557.0
+offset_top = -277.0
+offset_right = 595.0
+offset_bottom = 363.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
